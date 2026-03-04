@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Model Management</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="logo">AI-Risk Admin</div>
+        <ul>
+            <li><a href="#">Dashboard</a></li>
+            <li class="active"><a href="/admin/ai-model-management">AI Model Management</a></li>
+            <li><a href="#">Student Records</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>AI Model Management</h1>
+            <p>Configure module weightages and monitor model performance.</p>
+        </header>
+
+        <section class="card-grid">
+            <div class="card stat-card">
+                <h3>Model Version</h3>
+                <p class="stat-val">v1.0</p>
+                <span class="tag">Active</span>
+            </div>
+            <div class="card stat-card">
+                <h3>Accuracy</h3>
+                <p class="stat-val">87%</p>
+            </div>
+            <div class="card stat-card">
+                <h3>Precision</h3>
+                <p class="stat-val">84%</p>
+            </div>
+            <div class="card stat-card">
+                <h3>Recall</h3>
+                <p class="stat-val">81%</p>
+            </div>
+        </section>
+
+        <section class="card weight-editor">
+            <h2>Module Weight Editor</h2>
+            <div id="toast-container"></div> <table>
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Name</th>
+                        <th>Logical %</th>
+                        <th>Theory %</th>
+                        <th>Practical %</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="module-table-body">
+                    </tbody>
+            </table>
+        </section>
+
+        <section class="card add-module-form">
+            <h2>Add New Module</h2>
+            <div class="form-row">
+            <input type="text" id="new-mod-code" placeholder="Code (e.g. CS103)">
+            <input type="text" id="new-mod-name" placeholder="Module Name">
+            <input type="number" id="new-mod-credits" placeholder="Credits" value="15">
+            <button class="btn-update" onclick="addNewModule()">+ Add Module</button>
+        </div>
+        </section>
+
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
